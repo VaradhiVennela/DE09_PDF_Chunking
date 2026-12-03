@@ -1,0 +1,119 @@
+{
+    "total_queries": 10,
+    "successful_hits": 10,
+    "misses": 0,
+    "top_k": 3,
+    "hit_rate_percent": 100.0,
+    "results": [
+        {
+            "query_number": 1,
+            "query": "How can a company plan and monitor its budget allocation?",
+            "expected_source": "budget_management.pdf",
+            "retrieved_sources": [
+                "budget_management.pdf",
+                "budget_management.pdf",
+                "budget_management.pdf"
+            ],
+            "hit": true
+        },
+        {
+            "query_number": 2,
+            "query": "How do we compare actual spending with planned expenses?",
+            "expected_source": "budget_management.pdf",
+            "retrieved_sources": [
+                "budget_management.pdf",
+                "budget_management.pdf",
+                "budget_management.pdf"
+            ],
+            "hit": true
+        },
+        {
+            "query_number": 3,
+            "query": "What are the main steps in payment authorization and settlement?",
+            "expected_source": "payment_processing.pdf",
+            "retrieved_sources": [
+                "payment_processing.pdf",
+                "customer_support.pdf",
+                "budget_management.pdf"
+            ],
+            "hit": true
+        },
+        {
+            "query_number": 4,
+            "query": "How can an API prevent unauthorized access and excessive requests?",
+            "expected_source": "api_security.pdf",
+            "retrieved_sources": [
+                "api_security.pdf",
+                "api_security.pdf",
+                "payment_processing.pdf"
+            ],
+            "hit": true
+        },
+        {
+            "query_number": 5,
+            "query": "How does OAuth 2.0 use access tokens for API security?",
+            "expected_source": "api_security.pdf",
+            "retrieved_sources": [
+                "api_security.pdf",
+                "api_security.pdf",
+                "payment_processing.pdf"
+            ],
+            "hit": true
+        },
+        {
+            "query_number": 6,
+            "query": "What does Recovery Point Objective mean in cloud backup?",
+            "expected_source": "cloud_backup.pdf",
+            "retrieved_sources": [
+                "cloud_backup.pdf",
+                "cloud_backup.pdf",
+                "customer_support.pdf"
+            ],
+            "hit": true
+        },
+        {
+            "query_number": 7,
+            "query": "What does Recovery Time Objective mean in disaster recovery?",
+            "expected_source": "cloud_backup.pdf",
+            "retrieved_sources": [
+                "cloud_backup.pdf",
+                "cloud_backup.pdf",
+                "customer_support.pdf"
+            ],
+            "hit": true
+        },
+        {
+            "query_number": 8,
+            "query": "How are reorder points and safety stock used in inventory management?",
+            "expected_source": "inventory_management.pdf",
+            "retrieved_sources": [
+                "inventory_management.pdf",
+                "inventory_management.pdf",
+                "cloud_backup.pdf"
+            ],
+            "hit": true
+        },
+        {
+            "query_number": 9,
+            "query": "How can a business prevent inventory shortages and overstocking?",
+            "expected_source": "inventory_management.pdf",
+            "retrieved_sources": [
+                "inventory_management.pdf",
+                "inventory_management.pdf",
+                "budget_management.pdf"
+            ],
+            "hit": true
+        },
+        {
+            "query_number": 10,
+            "query": "How are customer support tickets managed using service level agreements?",
+            "expected_source": "customer_support.pdf",
+            "retrieved_sources": [
+                "customer_support.pdf",
+                "customer_support.pdf",
+                "payment_processing.pdf"
+            ],
+            "hit": true
+        }
+    ]
+}

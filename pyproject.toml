@@ -1,0 +1,18 @@
+
+[project]
+name = "de09-pdf-chunking"
+version = "0.1.0"
+description = "An orchestrated PDF ingestion, PII-safe chunking, incremental vector indexing, and retrieval evaluation pipeline."
+readme = "README.md"
+authors = [
+    { name = "Varadhi Vennela" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pgvector>=0.5.1",
+    "prefect>=3.9.6",
+    "psycopg[binary]>=3.3.9",
+    "pymupdf>=2.2",
+    "python-dotenv>=1.2.4",
+    "sentence-transformers>=6.3.0",
+]

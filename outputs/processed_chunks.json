@@ -1,0 +1,184 @@
+[
+    {
+        "content": "FINANCE: BUDGET MANAGEMENT Budget management is the process of planning, monitoring, and controlling an organization's income and expenses. A monthly budget helps organizations allocate money to departments, monitor spending, and identify unnecessary costs. Financial teams compare actual expenditure with planned budgets. Variance analysis helps identify differences and supports better financial decisions. Organizations should review budgets regularly and maintain accurate financial records.",
+        "metadata": {
+            "source": "budget_management.pdf",
+            "source_path": "documents\\finance\\budget_management.pdf",
+            "category": "finance",
+            "page_number": 1,
+            "chunk_index": 1,
+            "document_hash": "1568b04f7c4dede8ff4cb52a8e0318f4a6a26542991aab64a5de196a782e10ea",
+            "chunk_hash": "80361e88ce2dbd70c2b3b52d05ffc260621e9f5d436411e1e3f4f8435f56bd0a",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": "cisions. Organizations should review budgets regularly and maintain accurate financial records.",
+        "metadata": {
+            "source": "budget_management.pdf",
+            "source_path": "documents\\finance\\budget_management.pdf",
+            "category": "finance",
+            "page_number": 1,
+            "chunk_index": 2,
+            "document_hash": "1568b04f7c4dede8ff4cb52a8e0318f4a6a26542991aab64a5de196a782e10ea",
+            "chunk_hash": "821900b8ce54e1cde2a7a91f3d034568435e035dc47aad53dba18858720f7682",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": "Incremental update verification: The finance team now reviews budget allocation every month and records re",
+        "metadata": {
+            "source": "budget_management.pdf",
+            "source_path": "documents\\finance\\budget_management.pdf",
+            "category": "finance",
+            "page_number": 2,
+            "chunk_index": 1,
+            "document_hash": "1568b04f7c4dede8ff4cb52a8e0318f4a6a26542991aab64a5de196a782e10ea",
+            "chunk_hash": "5f7f5866f428ec69263fe415223d8fa76af66685730aa205855bac71235a1b5b",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": "FINANCE: PAYMENT PROCESSING Payment processing manages transactions between customers, merchants, banks, and payment service providers. A typical payment workflow includes payment initiation, authorization, transaction verification, settlement, and confirmation. Payment security requires encryption, access controls, transaction monitoring, and fraud detection. Organizations should reconcile payment records regularly to identify failed, duplicated, or suspicious transactions.",
+        "metadata": {
+            "source": "payment_processing.pdf",
+            "source_path": "documents\\finance\\payment_processing.pdf",
+            "category": "finance",
+            "page_number": 1,
+            "chunk_index": 1,
+            "document_hash": "251de35aa1f6d70041fec71202def008d9bd70534ad691ce56cba8603d53f86f",
+            "chunk_hash": "05015d79e424e6c1d0d38c77e2fe84e72901f4f9d7d2646b5771c83f11f4c370",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": "t records regularly to identify failed, duplicated, or suspicious transactions.",
+        "metadata": {
+            "source": "payment_processing.pdf",
+            "source_path": "documents\\finance\\payment_processing.pdf",
+            "category": "finance",
+            "page_number": 1,
+            "chunk_index": 2,
+            "document_hash": "251de35aa1f6d70041fec71202def008d9bd70534ad691ce56cba8603d53f86f",
+            "chunk_hash": "0d2cde74cd88ba7703dee88bc1b5243420ceb43776c538d3549edbeb7855edfc",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": "OPERATIONS: CUSTOMER SUPPORT MANAGEMENT Customer support teams help customers resolve product, service, billing, and account-related problems. A support ticket records the customer issue, priority, assigned agent, status, and resolution details. Service Level Agreements (SLAs) define expected response and resolution times. Support teams monitor ticket volume, resolution time, customer satisfaction, and reopened tickets. Regular performance reviews help improve service quality.",
+        "metadata": {
+            "source": "customer_support.pdf",
+            "source_path": "documents\\operations\\customer_support.pdf",
+            "category": "operations",
+            "page_number": 1,
+            "chunk_index": 1,
+            "document_hash": "1373f6b2c67281ca6b9281dcdc802cb1ad95e4538960f9b828f23c46ac547090",
+            "chunk_hash": "4abf6df3ba3e4513f598139be08c838f35688c5626b1d8cbbb4611e3ca906a79",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": ", and reopened tickets. Regular performance reviews help improve service quality.",
+        "metadata": {
+            "source": "customer_support.pdf",
+            "source_path": "documents\\operations\\customer_support.pdf",
+            "category": "operations",
+            "page_number": 1,
+            "chunk_index": 2,
+            "document_hash": "1373f6b2c67281ca6b9281dcdc802cb1ad95e4538960f9b828f23c46ac547090",
+            "chunk_hash": "3ddaa08d793331358609c36f1c97dc71f2c8cd8a0fff21ab2e263f35f7f2d38b",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": "OPERATIONS: INVENTORY MANAGEMENT Inventory management controls the movement and storage of products, raw materials, and finished goods. An inventory management system tracks stock levels, product movement, reorder points, and warehouse availability. The reorder point identifies when new stock should be ordered. Safety stock provides additional inventory to handle unexpected demand or supply delays. Accurate inventory records help prevent stockouts, overstocking, and unnecessary storage expenses.",
+        "metadata": {
+            "source": "inventory_management.pdf",
+            "source_path": "documents\\operations\\inventory_management.pdf",
+            "category": "operations",
+            "page_number": 1,
+            "chunk_index": 1,
+            "document_hash": "08fa5e78c91e98f15950d5cddaf61d16a07756528e1ceedfe6a389f36098d39e",
+            "chunk_hash": "2d00ce02c361293a07981656dcc6a793fdbdd9011da700a7d878c0eec583e966",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": ". Accurate inventory records help prevent stockouts, overstocking, and unnecessary storage expenses.",
+        "metadata": {
+            "source": "inventory_management.pdf",
+            "source_path": "documents\\operations\\inventory_management.pdf",
+            "category": "operations",
+            "page_number": 1,
+            "chunk_index": 2,
+            "document_hash": "08fa5e78c91e98f15950d5cddaf61d16a07756528e1ceedfe6a389f36098d39e",
+            "chunk_hash": "445942933a7d6b8825e7f61e55ff615df3902a862c917f51796043a7be5c2c82",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": "SYNTHETIC CUSTOMER CONTACT TEST This document is created only to test PII detection. Customer email: [REDACTED_EMAIL] Customer phone: [REDACTED_PHONE] Synthetic SSN: [REDACTED_SSN] These values are fictional test data. The pipeline should detect and redact them before generating embeddings.",
+        "metadata": {
+            "source": "pii_test.pdf",
+            "source_path": "documents\\operations\\pii_test.pdf",
+            "category": "operations",
+            "page_number": 1,
+            "chunk_index": 1,
+            "document_hash": "120f5b73c74551eb50d3388525f019ee8621cd465f34783de03e9c1a959d147a",
+            "chunk_hash": "42a36ee0e5e0c2d8fd596f88756456d9ec66446c3d3186f671fb06ba525d2989",
+            "pii_redacted": true
+        }
+    },
+    {
+        "content": "TECHNOLOGY: API SECURITY An Application Programming Interface (API) allows different software applications to communicate and exchange data. API security protects applications from unauthorized access. Common security controls include authentication, authorization, rate limiting, and input validation. OAuth 2.0 is commonly used for delegated authorization. API keys and access tokens should be stored securely. Organizations should monitor API requests and maintain audit logs to identify suspiciou",
+        "metadata": {
+            "source": "api_security.pdf",
+            "source_path": "documents\\technology\\api_security.pdf",
+            "category": "technology",
+            "page_number": 1,
+            "chunk_index": 1,
+            "document_hash": "2aad511533e4dab85de60258dbdc8b808c20606aa6e053bccb74a3fd22b8849d",
+            "chunk_hash": "fd9e8122553207e0d48e790982ccfe113c304795460617dc3eb5283911e88926",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": "ed securely. Organizations should monitor API requests and maintain audit logs to identify suspicious activities.",
+        "metadata": {
+            "source": "api_security.pdf",
+            "source_path": "documents\\technology\\api_security.pdf",
+            "category": "technology",
+            "page_number": 1,
+            "chunk_index": 2,
+            "document_hash": "2aad511533e4dab85de60258dbdc8b808c20606aa6e053bccb74a3fd22b8849d",
+            "chunk_hash": "585d84f28a5924debf34ec2625014c2694191e6154cc66c375934e544b94349b",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": "TECHNOLOGY: CLOUD BACKUP AND RECOVERY Cloud backup stores copies of important data in remote cloud infrastructure. A backup strategy should define backup frequency, retention periods, encryption, and recovery procedures. The Recovery Point Objective (RPO) defines the maximum acceptable amount of data loss measured in time. The Recovery Time Objective (RTO) defines how quickly a system should be restored after a disruption. Organizations should test restoration procedures regularly to verify that",
+        "metadata": {
+            "source": "cloud_backup.pdf",
+            "source_path": "documents\\technology\\cloud_backup.pdf",
+            "category": "technology",
+            "page_number": 1,
+            "chunk_index": 1,
+            "document_hash": "159375f47c7839c23adc2d3d5c4c21d8c5d0e7c62eb7604e4daa6499af007cf5",
+            "chunk_hash": "9908cce089dcc7ff95b7a37c1087091f7ed642d228ec1d60c1b338744ed1a752",
+            "pii_redacted": false
+        }
+    },
+    {
+        "content": "stored after a disruption. Organizations should test restoration procedures regularly to verify that backups can be recovered successfully.",
+        "metadata": {
+            "source": "cloud_backup.pdf",
+            "source_path": "documents\\technology\\cloud_backup.pdf",
+            "category": "technology",
+            "page_number": 1,
+            "chunk_index": 2,
+            "document_hash": "159375f47c7839c23adc2d3d5c4c21d8c5d0e7c62eb7604e4daa6499af007cf5",
+            "chunk_hash": "428f283ca71cfbfa736ad25a462d6f2782781641fcba5265db44bffb03f5077d",
+            "pii_redacted": false
+        }
+    }
+]

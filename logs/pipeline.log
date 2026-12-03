@@ -1,0 +1,264 @@
+2026-12-03 10:05:45,119 | INFO | Starting temporary server on http://127.0.0.1:8340
+See https://www.prefect.io/docs/v3/concepts/server#how-to-guides for more information on running a dedicated Prefect server.
+2026-12-03 10:05:56,552 | INFO | HTTP Request: GET http://127.0.0.1:8340/api/health "HTTP/1.1 200 OK"
+2026-12-03 10:05:57,044 | INFO | HTTP Request: GET http://127.0.0.1:8340/api/admin/version "HTTP/1.1 200 OK"
+2026-12-03 10:05:57,052 | INFO | HTTP Request: GET http://127.0.0.1:8340/api/csrf-token?client=f5ce43a6-27e3-4b01-a497-47172fd5d500 "HTTP/1.1 422 Unprocessable Content"
+2026-12-03 10:05:57,096 | INFO | HTTP Request: POST http://127.0.0.1:8340/api/flows/ "HTTP/1.1 201 Created"
+2026-12-03 10:05:57,130 | INFO | HTTP Request: POST http://127.0.0.1:8340/api/flow_runs/ "HTTP/1.1 201 Created"
+2026-12-03 10:05:57,153 | INFO | HTTP Request: POST http://127.0.0.1:8340/api/flow_runs/57a84c2c-4b5e-4c8a-bff7-c82017286498/set_state "HTTP/1.1 201 Created"
+2026-12-03 10:05:57,162 | INFO | HTTP Request: GET http://127.0.0.1:8340/api/flow_runs/57a84c2c-4b5e-4c8a-bff7-c82017286498 "HTTP/1.1 200 OK"
+2026-12-03 10:05:57,169 | INFO | HTTP Request: GET http://127.0.0.1:8340/api/admin/storage "HTTP/1.1 200 OK"
+2026-12-03 10:05:57,173 | INFO | HTTP Request: GET http://127.0.0.1:8340/api/admin/storage "HTTP/1.1 200 OK"
+2026-12-03 10:05:57,174 | INFO | Beginning flow run 'illegal-snake' for flow 'DE09 Document-to-Vector Pipeline'
+2026-12-03 10:05:57,178 | INFO | ========== PIPELINE STARTED ==========
+2026-12-03 10:05:57,373 | INFO | Starting document_processor.py
+2026-12-03 10:05:57,725 | INFO | HTTP Request: GET http://127.0.0.1:8340/api/admin/version "HTTP/1.1 200 OK"
+2026-12-03 10:05:57,739 | INFO | HTTP Request: GET http://127.0.0.1:8340/api/flows/bf332555-6a19-4206-a46a-ef3e66286e99 "HTTP/1.1 200 OK"
+2026-12-03 10:05:58,689 | INFO | PDF files discovered: 8
+Duplicate document skipped: budget_management_copy.pdf
+
+========== PROCESSING SUMMARY ==========
+PDF files discovered: 8
+Unique documents processed: 7
+Duplicate documents skipped: 1
+Duplicate chunks skipped: 0
+PII patterns detected: 3
+Unique chunks generated: 13
+Output saved to: outputs\processed_chunks.json
+
+2026-12-03 10:05:58,689 | INFO | Completed document_processor.py successfully
+2026-12-03 10:05:58,691 | INFO | Finished in state Completed()
+2026-12-03 10:05:58,694 | INFO | Starting incremental_ingestion.py
+2026-12-03 10:05:59,381 | INFO | HTTP Request: GET http://127.0.0.1:8340/api/csrf-token?client=32b7d110-fd5b-4374-bb9f-1e65501ae9b2 "HTTP/1.1 422 Unprocessable Content"
+2026-12-03 10:05:59,390 | INFO | HTTP Request: POST http://127.0.0.1:8340/api/logs/ "HTTP/1.1 201 Created"
+2026-12-03 10:06:07,090 | INFO | Loading processed documents...
+Documents available: 7
+Unchanged document skipped: budget_management.pdf
+Unchanged document skipped: payment_processing.pdf
+Unchanged document skipped: customer_support.pdf
+Unchanged document skipped: inventory_management.pdf
+Unchanged document skipped: pii_test.pdf
+Unchanged document skipped: api_security.pdf
+Unchanged document skipped: cloud_backup.pdf
+
+========== INCREMENTAL INGESTION SUMMARY ==========
+Documents available: 7
+New documents inserted: 0
+Unchanged documents skipped: 7
+Previous document versions replaced: 0
+Total documents in database: 7
+Total chunks in database: 13
+
+2026-12-03 10:06:07,090 | INFO | Completed incremental_ingestion.py successfully
+2026-12-03 10:06:07,093 | INFO | Finished in state Completed()
+2026-12-03 10:06:07,099 | INFO | Starting evaluate_retrieval.py
+2026-12-03 10:06:07,423 | INFO | HTTP Request: POST http://127.0.0.1:8340/api/logs/ "HTTP/1.1 201 Created"
+2026-12-03 10:06:18,056 | INFO | Loading evaluation queries...
+Loading embedding model...
+Connecting to PostgreSQL...
+01. HIT | Expected: budget_management.pdf | Retrieved: ['budget_management.pdf', 'budget_management.pdf', 'inventory_management.pdf']
+02. HIT | Expected: budget_management.pdf | Retrieved: ['budget_management.pdf', 'budget_management.pdf', 'inventory_management.pdf']
+03. HIT | Expected: payment_processing.pdf | Retrieved: ['payment_processing.pdf', 'customer_support.pdf', 'budget_management.pdf']
+04. HIT | Expected: api_security.pdf | Retrieved: ['api_security.pdf', 'api_security.pdf', 'payment_processing.pdf']
+05. HIT | Expected: api_security.pdf | Retrieved: ['api_security.pdf', 'api_security.pdf', 'payment_processing.pdf']
+06. HIT | Expected: cloud_backup.pdf | Retrieved: ['cloud_backup.pdf', 'cloud_backup.pdf', 'customer_support.pdf']
+07. HIT | Expected: cloud_backup.pdf | Retrieved: ['cloud_backup.pdf', 'cloud_backup.pdf', 'customer_support.pdf']
+08. HIT | Expected: inventory_management.pdf | Retrieved: ['inventory_management.pdf', 'inventory_management.pdf', 'cloud_backup.pdf']
+09. HIT | Expected: inventory_management.pdf | Retrieved: ['inventory_management.pdf', 'inventory_management.pdf', 'budget_management.pdf']
+10. HIT | Expected: customer_support.pdf | Retrieved: ['customer_support.pdf', 'customer_support.pdf', 'payment_processing.pdf']
+
+========== RETRIEVAL EVALUATION ==========
+Total queries : 10
+Successful hits: 10
+Misses         : 0
+Hit rate       : 100.00%
+Results saved  : D:\DE09_PDF_Chunking\evaluation\results.json
+
+2026-12-03 10:06:18,056 | INFO | 
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 5321.67it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+2026-12-03 10:06:18,056 | INFO | Completed evaluate_retrieval.py successfully
+2026-12-03 10:06:18,058 | INFO | Finished in state Completed()
+2026-12-03 10:06:18,059 | INFO | ========== PIPELINE COMPLETED ==========
+2026-12-03 10:06:18,082 | INFO | HTTP Request: POST http://127.0.0.1:8340/api/flow_runs/57a84c2c-4b5e-4c8a-bff7-c82017286498/set_state "HTTP/1.1 201 Created"
+2026-12-03 10:06:18,083 | INFO | Finished in state Completed()
+2026-12-03 10:06:18,097 | INFO | HTTP Request: POST http://127.0.0.1:8340/api/logs/ "HTTP/1.1 201 Created"
+2026-12-03 10:06:18,097 | INFO | Stopping temporary server on http://127.0.0.1:8340
+2026-12-03 10:12:35,627 | INFO | Starting temporary server on http://127.0.0.1:8696
+See https://www.prefect.io/docs/v3/concepts/server#how-to-guides for more information on running a dedicated Prefect server.
+2026-12-03 10:12:40,748 | INFO | HTTP Request: GET http://127.0.0.1:8696/api/health "HTTP/1.1 200 OK"
+2026-12-03 10:12:41,178 | INFO | HTTP Request: GET http://127.0.0.1:8696/api/admin/version "HTTP/1.1 200 OK"
+2026-12-03 10:12:41,186 | INFO | HTTP Request: GET http://127.0.0.1:8696/api/csrf-token?client=1a0b2b19-4ec4-48b9-b3ac-f5d804022a37 "HTTP/1.1 422 Unprocessable Content"
+2026-12-03 10:12:41,196 | INFO | HTTP Request: POST http://127.0.0.1:8696/api/flows/ "HTTP/1.1 200 OK"
+2026-12-03 10:12:41,228 | INFO | HTTP Request: POST http://127.0.0.1:8696/api/flow_runs/ "HTTP/1.1 201 Created"
+2026-12-03 10:12:41,245 | INFO | HTTP Request: POST http://127.0.0.1:8696/api/flow_runs/f47a31d4-34f0-4f11-b9ab-d2e1063dfc6d/set_state "HTTP/1.1 201 Created"
+2026-12-03 10:12:41,250 | INFO | HTTP Request: GET http://127.0.0.1:8696/api/flow_runs/f47a31d4-34f0-4f11-b9ab-d2e1063dfc6d "HTTP/1.1 200 OK"
+2026-12-03 10:12:41,253 | INFO | HTTP Request: GET http://127.0.0.1:8696/api/admin/storage "HTTP/1.1 200 OK"
+2026-12-03 10:12:41,256 | INFO | HTTP Request: GET http://127.0.0.1:8696/api/admin/storage "HTTP/1.1 200 OK"
+2026-12-03 10:12:41,257 | INFO | Beginning flow run 'speedy-moth' for flow 'DE09 Document-to-Vector Pipeline'
+2026-12-03 10:12:41,262 | INFO | ========== PIPELINE STARTED ==========
+2026-12-03 10:12:41,409 | INFO | Starting document_processor.py
+2026-12-03 10:12:41,703 | INFO | HTTP Request: GET http://127.0.0.1:8696/api/admin/version "HTTP/1.1 200 OK"
+2026-12-03 10:12:41,715 | INFO | HTTP Request: GET http://127.0.0.1:8696/api/flows/bf332555-6a19-4206-a46a-ef3e66286e99 "HTTP/1.1 200 OK"
+2026-12-03 10:12:41,718 | INFO | PDF files discovered: 8
+
+========== PROCESSING SUMMARY ==========
+PDF files discovered: 8
+Unique documents processed: 8
+Duplicate documents skipped: 0
+Duplicate chunks skipped: 2
+PII patterns detected: 3
+Unique chunks generated: 14
+Output saved to: outputs\processed_chunks.json
+
+2026-12-03 10:12:41,718 | INFO | Completed document_processor.py successfully
+2026-12-03 10:12:41,721 | INFO | Finished in state Completed()
+2026-12-03 10:12:41,725 | INFO | Starting incremental_ingestion.py
+2026-12-03 10:12:43,413 | INFO | HTTP Request: GET http://127.0.0.1:8696/api/csrf-token?client=93f66451-0cd7-4ef6-9460-4ef5594f6f83 "HTTP/1.1 422 Unprocessable Content"
+2026-12-03 10:12:43,420 | INFO | HTTP Request: POST http://127.0.0.1:8696/api/logs/ "HTTP/1.1 201 Created"
+2026-12-03 10:12:56,759 | INFO | Loading processed documents...
+Documents available: 7
+Unchanged document skipped: budget_management.pdf
+Unchanged document skipped: payment_processing.pdf
+Unchanged document skipped: customer_support.pdf
+Unchanged document skipped: inventory_management.pdf
+Unchanged document skipped: pii_test.pdf
+Unchanged document skipped: api_security.pdf
+Unchanged document skipped: cloud_backup.pdf
+
+========== INCREMENTAL INGESTION SUMMARY ==========
+Documents available: 7
+New documents inserted: 0
+Unchanged documents skipped: 7
+Previous document versions replaced: 0
+Total documents in database: 7
+Total chunks in database: 14
+
+2026-12-03 10:12:56,759 | INFO | Completed incremental_ingestion.py successfully
+2026-12-03 10:12:56,777 | INFO | Finished in state Completed()
+2026-12-03 10:12:56,812 | INFO | Starting evaluate_retrieval.py
+2026-12-03 10:12:57,513 | INFO | HTTP Request: POST http://127.0.0.1:8696/api/logs/ "HTTP/1.1 201 Created"
+2026-12-03 10:13:20,745 | INFO | Loading evaluation queries...
+Loading embedding model...
+Connecting to PostgreSQL...
+01. HIT | Expected: budget_management.pdf | Retrieved: ['budget_management.pdf', 'budget_management.pdf', 'budget_management.pdf']
+02. HIT | Expected: budget_management.pdf | Retrieved: ['budget_management.pdf', 'budget_management.pdf', 'budget_management.pdf']
+03. HIT | Expected: payment_processing.pdf | Retrieved: ['payment_processing.pdf', 'customer_support.pdf', 'budget_management.pdf']
+04. HIT | Expected: api_security.pdf | Retrieved: ['api_security.pdf', 'api_security.pdf', 'payment_processing.pdf']
+05. HIT | Expected: api_security.pdf | Retrieved: ['api_security.pdf', 'api_security.pdf', 'payment_processing.pdf']
+06. HIT | Expected: cloud_backup.pdf | Retrieved: ['cloud_backup.pdf', 'cloud_backup.pdf', 'customer_support.pdf']
+07. HIT | Expected: cloud_backup.pdf | Retrieved: ['cloud_backup.pdf', 'cloud_backup.pdf', 'customer_support.pdf']
+08. HIT | Expected: inventory_management.pdf | Retrieved: ['inventory_management.pdf', 'inventory_management.pdf', 'cloud_backup.pdf']
+09. HIT | Expected: inventory_management.pdf | Retrieved: ['inventory_management.pdf', 'inventory_management.pdf', 'budget_management.pdf']
+10. HIT | Expected: customer_support.pdf | Retrieved: ['customer_support.pdf', 'customer_support.pdf', 'payment_processing.pdf']
+
+========== RETRIEVAL EVALUATION ==========
+Total queries : 10
+Successful hits: 10
+Misses         : 0
+Hit rate       : 100.00%
+Results saved  : D:\DE09_PDF_Chunking\evaluation\results.json
+
+2026-12-03 10:13:20,746 | INFO | 
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 2523.99it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+2026-12-03 10:13:20,746 | INFO | Completed evaluate_retrieval.py successfully
+2026-12-03 10:13:20,748 | INFO | Finished in state Completed()
+2026-12-03 10:13:20,748 | INFO | ========== PIPELINE COMPLETED ==========
+2026-12-03 10:13:20,781 | INFO | HTTP Request: POST http://127.0.0.1:8696/api/flow_runs/f47a31d4-34f0-4f11-b9ab-d2e1063dfc6d/set_state "HTTP/1.1 201 Created"
+2026-12-03 10:13:20,783 | INFO | Finished in state Completed()
+2026-12-03 10:13:20,792 | INFO | HTTP Request: POST http://127.0.0.1:8696/api/logs/ "HTTP/1.1 201 Created"
+2026-12-03 10:13:20,793 | INFO | Stopping temporary server on http://127.0.0.1:8696
+2026-12-03 10:58:13,862 | INFO | Starting temporary server on http://127.0.0.1:8147
+See https://www.prefect.io/docs/v3/concepts/server#how-to-guides for more information on running a dedicated Prefect server.
+2026-12-03 10:58:27,957 | INFO | HTTP Request: GET http://127.0.0.1:8147/api/health "HTTP/1.1 200 OK"
+2026-12-03 10:58:29,076 | INFO | HTTP Request: GET http://127.0.0.1:8147/api/admin/version "HTTP/1.1 200 OK"
+2026-12-03 10:58:29,094 | INFO | HTTP Request: GET http://127.0.0.1:8147/api/csrf-token?client=9b32e25d-26a7-425c-a1ae-4c7d2f901188 "HTTP/1.1 422 Unprocessable Content"
+2026-12-03 10:58:29,200 | INFO | HTTP Request: POST http://127.0.0.1:8147/api/flows/ "HTTP/1.1 200 OK"
+2026-12-03 10:58:29,516 | INFO | HTTP Request: POST http://127.0.0.1:8147/api/flow_runs/ "HTTP/1.1 201 Created"
+2026-12-03 10:58:29,599 | INFO | HTTP Request: POST http://127.0.0.1:8147/api/flow_runs/e780b387-d4b3-415d-a2f0-9eb09a6b8f09/set_state "HTTP/1.1 201 Created"
+2026-12-03 10:58:29,628 | INFO | HTTP Request: GET http://127.0.0.1:8147/api/flow_runs/e780b387-d4b3-415d-a2f0-9eb09a6b8f09 "HTTP/1.1 200 OK"
+2026-12-03 10:58:29,644 | INFO | HTTP Request: GET http://127.0.0.1:8147/api/admin/storage "HTTP/1.1 200 OK"
+2026-12-03 10:58:29,661 | INFO | HTTP Request: GET http://127.0.0.1:8147/api/admin/storage "HTTP/1.1 200 OK"
+2026-12-03 10:58:29,663 | INFO | Beginning flow run 'exuberant-moose' for flow 'DE09 Document-to-Vector Pipeline'
+2026-12-03 10:58:29,677 | INFO | ========== PIPELINE STARTED ==========
+2026-12-03 10:58:30,242 | INFO | Starting document_processor.py
+2026-12-03 10:58:30,977 | INFO | HTTP Request: GET http://127.0.0.1:8147/api/admin/version "HTTP/1.1 200 OK"
+2026-12-03 10:58:30,986 | INFO | PDF files discovered: 7
+
+========== PROCESSING SUMMARY ==========
+PDF files discovered: 7
+Unique documents processed: 7
+Duplicate documents skipped: 0
+Duplicate chunks skipped: 0
+PII patterns detected: 3
+Unique chunks generated: 14
+Output saved to: outputs\processed_chunks.json
+
+2026-12-03 10:58:30,986 | INFO | Completed document_processor.py successfully
+2026-12-03 10:58:31,014 | INFO | Finished in state Completed()
+2026-12-03 10:58:31,037 | INFO | HTTP Request: GET http://127.0.0.1:8147/api/flows/bf332555-6a19-4206-a46a-ef3e66286e99 "HTTP/1.1 200 OK"
+2026-12-03 10:58:31,047 | INFO | Starting incremental_ingestion.py
+2026-12-03 10:58:32,241 | INFO | HTTP Request: GET http://127.0.0.1:8147/api/csrf-token?client=00badd03-3513-4551-aeaa-f02067efed24 "HTTP/1.1 422 Unprocessable Content"
+2026-12-03 10:58:32,324 | INFO | HTTP Request: POST http://127.0.0.1:8147/api/logs/ "HTTP/1.1 201 Created"
+2026-12-03 10:59:17,529 | INFO | Loading processed documents...
+Documents available: 7
+Unchanged document skipped: budget_management.pdf
+Unchanged document skipped: payment_processing.pdf
+Unchanged document skipped: customer_support.pdf
+Unchanged document skipped: inventory_management.pdf
+Unchanged document skipped: pii_test.pdf
+Unchanged document skipped: api_security.pdf
+Unchanged document skipped: cloud_backup.pdf
+
+========== INCREMENTAL INGESTION SUMMARY ==========
+Documents available: 7
+New documents inserted: 0
+Unchanged documents skipped: 7
+Previous document versions replaced: 0
+Total documents in database: 7
+Total chunks in database: 14
+
+2026-12-03 10:59:17,529 | INFO | Completed incremental_ingestion.py successfully
+2026-12-03 10:59:17,537 | INFO | Finished in state Completed()
+2026-12-03 10:59:17,547 | INFO | Starting evaluate_retrieval.py
+2026-12-03 10:59:18,613 | INFO | HTTP Request: POST http://127.0.0.1:8147/api/logs/ "HTTP/1.1 201 Created"
+2026-12-03 10:59:53,462 | INFO | Loading evaluation queries...
+Loading embedding model...
+Connecting to PostgreSQL...
+01. HIT | Expected: budget_management.pdf | Retrieved: ['budget_management.pdf', 'budget_management.pdf', 'budget_management.pdf']
+02. HIT | Expected: budget_management.pdf | Retrieved: ['budget_management.pdf', 'budget_management.pdf', 'budget_management.pdf']
+03. HIT | Expected: payment_processing.pdf | Retrieved: ['payment_processing.pdf', 'customer_support.pdf', 'budget_management.pdf']
+04. HIT | Expected: api_security.pdf | Retrieved: ['api_security.pdf', 'api_security.pdf', 'payment_processing.pdf']
+05. HIT | Expected: api_security.pdf | Retrieved: ['api_security.pdf', 'api_security.pdf', 'payment_processing.pdf']
+06. HIT | Expected: cloud_backup.pdf | Retrieved: ['cloud_backup.pdf', 'cloud_backup.pdf', 'customer_support.pdf']
+07. HIT | Expected: cloud_backup.pdf | Retrieved: ['cloud_backup.pdf', 'cloud_backup.pdf', 'customer_support.pdf']
+08. HIT | Expected: inventory_management.pdf | Retrieved: ['inventory_management.pdf', 'inventory_management.pdf', 'cloud_backup.pdf']
+09. HIT | Expected: inventory_management.pdf | Retrieved: ['inventory_management.pdf', 'inventory_management.pdf', 'budget_management.pdf']
+10. HIT | Expected: customer_support.pdf | Retrieved: ['customer_support.pdf', 'customer_support.pdf', 'payment_processing.pdf']
+
+========== RETRIEVAL EVALUATION ==========
+Total queries : 10
+Successful hits: 10
+Misses         : 0
+Hit rate       : 100.00%
+Results saved  : D:\DE09_PDF_Chunking\evaluation\results.json
+
+2026-12-03 10:59:53,462 | INFO | 
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights:  13%|#2        | 13/103 [00:00<00:00, 110.49it/s]
+Loading weights:  24%|##4       | 25/103 [00:00<00:00, 84.93it/s] 
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 323.62it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+2026-12-03 10:59:53,462 | INFO | Completed evaluate_retrieval.py successfully
+2026-12-03 10:59:53,465 | INFO | Finished in state Completed()
+2026-12-03 10:59:53,466 | INFO | ========== PIPELINE COMPLETED ==========
+2026-12-03 10:59:53,518 | INFO | HTTP Request: POST http://127.0.0.1:8147/api/flow_runs/e780b387-d4b3-415d-a2f0-9eb09a6b8f09/set_state "HTTP/1.1 201 Created"
+2026-12-03 10:59:53,520 | INFO | Finished in state Completed()
+2026-12-03 10:59:53,537 | INFO | HTTP Request: POST http://127.0.0.1:8147/api/logs/ "HTTP/1.1 201 Created"
+2026-12-03 10:59:53,538 | INFO | Stopping temporary server on http://127.0.0.1:8147
